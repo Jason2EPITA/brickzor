@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brick's Invader : le casse-brique où les aliens ripostent</title>
+<meta name="description" content="Un casse-brique néon pour iPhone : des aliens à réveiller, des boss géants, un mode arcade sans fin et un éditeur de niveaux.">
+<meta name="theme-color" content="#0e0d22">
+<link rel="canonical" href="https://jason2epita.github.io/bricks-invader/">
+<link rel="icon" href="img/icone-180.png"><link rel="apple-touch-icon" href="img/icone-180.png">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Brick's Invader : le casse-brique où les aliens ripostent"><meta property="og:description" content="Un casse-brique néon pour iPhone : des aliens à réveiller, des boss géants, un mode arcade sans fin et un éditeur de niveaux.">
+<meta property="og:url" content="https://jason2epita.github.io/bricks-invader/"><meta property="og:image" content="https://jason2epita.github.io/bricks-invader/img/partage.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="accueil.css">
+</head>
+<body>
+<div class="cadre">
+<header><a class="marque" href="./"><img src="img/icone-180.png" alt="" width="40" height="40">Brick's Invader</a><nav aria-label="Sections"><a href="#jeu">Le jeu</a><a href="#editeur">L'éditeur</a></nav></header>
+<main>
+<section class="hero">
+  <div class="intro">
+    <h1><span class="t1">Brick's</span> <span class="t2">Invader</span></h1>
+    <p class="accroche">Casse le mur, mais attention&nbsp;: des aliens dorment dans les briques, et ils se réveillent de mauvaise humeur.</p>
+    <a class="bouton" data-store>Bientôt sur l'App Store</a>
+    <p class="note">Gratuit, sans publicité. Pour iPhone, à partir d'iOS&nbsp;26.</p>
+  </div>
+  <figure class="borne">
+    <canvas id="mini" width="720" height="860" tabindex="0" role="img" aria-label="Mini casse-brique jouable : déplace la raquette avec la souris, le doigt ou les flèches."></canvas>
+    <figcaption>Essaie ici&nbsp;: glisse le doigt ou bouge la souris.</figcaption>
+  </figure>
+</section>
+
+<section id="jeu" class="rang">
+  <img class="tel" src="img/aliens.webp" width="640" height="1391" loading="lazy" alt="Partie en cours : un alien vert vient de sortir de sa brique, un autre dort encore dans le mur.">
+  <div><h2 class="vert">Le mur est habité</h2><p>Une brique verte avec deux yeux, c'est un alien endormi. Touche-la et il sort, descend et te tire dessus. Quinze niveaux t'attendent, avec des briques blindées, du métal et des trésors à attraper au vol.</p></div>
+</section>
+
+<section class="rang inverse">
+  <img class="tel" src="img/combo.webp" width="640" height="1391" loading="lazy" alt="Combo fois 10 : la balle est en feu et des bonus tombent.">
+  <div><h2 class="jaune">Mets le feu à la balle</h2><p>Enchaîne les briques sans perdre la balle&nbsp;: le combo grimpe, puis la balle s'enflamme et propage le feu aux briques voisines. Continue, et ton tir traverse tout, même le métal.</p></div>
+</section>
+
+<section class="rang">
+  <img class="tel" src="img/boss.webp" width="640" height="1391" loading="lazy" alt="Combat contre le boss : un cyclope rouge géant lance des briques et une boule de feu.">
+  <div><h2 class="rose">Regarde le boss dans l'œil</h2><p>En arcade, les vagues ne s'arrêtent jamais et un cyclope géant finit toujours par arriver. Il lance des briques et des boules de feu. Compare ton score aux autres dans le classement Game Center.</p><p>Plutôt précis que rapide&nbsp;? Le mode Sniper te donne une cible et un tir à placer.</p></div>
+</section>
+
+<section id="editeur" class="rang inverse">
+  <img class="tel" src="img/editeur.webp" width="640" height="1391" loading="lazy" alt="L'éditeur de niveaux avec un cœur dessiné en briques de couleur.">
+  <div><h2 class="cyan">Dessine ton niveau, défie un ami</h2><p>Pose tes briques, cache des aliens et des trésors, teste, puis envoie ton niveau par message. Ton ami colle le code dans le jeu et il joue.</p><p>L'éditeur est gratuit pour trois créations. L'Éditeur Pro, un achat unique, débloque les créations illimitées, toutes les couleurs et ton propre boss.</p></div>
+</section>
+
+<section class="fin">
+  <img src="img/icone-512.png" width="512" height="512" loading="lazy" alt="Icône du jeu : un hibou alien vert fluo.">
+  <h2>Prêt à le réveiller&nbsp;?</h2>
+  <a class="bouton" data-store>Bientôt sur l'App Store</a>
+</section>
+</main>
+</div>
+<footer class="cadre"><span>Brick's Invader, fait par Texkool</span><span><a href="confidentialite.html">Confidentialité</a> &nbsp; <a href="mailto:perezjason@live.fr">Contact</a></span></footer>
+<script src="jeu.js" defer></script>
+</body>
+</html>
