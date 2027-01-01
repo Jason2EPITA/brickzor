@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Brickzor : la démo</title>
+<meta name="description" content="Joue à Brickzor sur ton téléphone : trois niveaux gratuits, à installer sur l'écran d'accueil.">
+<meta name="google" content="notranslate">
+<meta name="theme-color" content="#0d0d1c">
+<meta name="robots" content="noindex">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Brickzor">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icone-192.png"><link rel="apple-touch-icon" href="img/icone-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="scene">
+  <canvas id="jeu" aria-label="Zone de jeu : glisse le doigt pour déplacer la raquette."></canvas>
+
+  <button id="btnPause" aria-label="Pause" hidden><i></i><i></i></button>
+
+  <main id="menu" class="ecran">
+    <button id="btnMusique" class="pastille">♪ ON</button>
+    <h1><span class="t1">BRICK</span><span class="t2">ZOR</span></h1>
+    <svg id="hibou" viewBox="0 0 11 8" aria-hidden="true"></svg>
+    <p class="record">MEILLEUR SCORE <b id="record">0</b></p>
+    <button id="btnJouer" class="neon cyan gros">JOUER</button>
+    <div id="niveaux" role="group" aria-label="Choisir un niveau"></div>
+    <button id="btnInstaller" class="neon or" hidden>INSTALLER LE JEU</button>
+    <p id="aide" class="aide" hidden></p>
+    <p class="signature">DÉMO · 3 NIVEAUX<br>MADE BY TEXKOOL</p>
+  </main>
+
+  <section id="pause" class="ecran voile" hidden>
+    <h2>PAUSE</h2>
+    <button id="btnReprendre" class="neon cyan">REPRENDRE</button>
+    <button id="btnRecommencer" class="neon cyan">RECOMMENCER</button>
+    <div class="deux"><button id="btnM" class="neon gris">MUSIQUE ON</button><button id="btnE" class="neon gris">EFFETS ON</button></div>
+    <button id="btnAccueil" class="neon gris">ACCUEIL</button>
+  </section>
+
+  <section id="fin" class="ecran voile" hidden>
+    <p id="etoiles" class="etoiles" role="img"></p>
+    <div class="panneau">
+      <h2 id="finTitre"></h2>
+      <p id="finDetail"></p>
+      <p class="total">SCORE <b id="finScore">0</b></p>
+    </div>
+    <button id="btnSuite" class="neon cyan">NIVEAU SUIVANT</button>
+    <button id="btnRejouer" class="neon or">REJOUER</button>
+    <button id="btnFinAccueil" class="neon gris">ACCUEIL</button>
+  </section>
+</div>
+<script src="son.js"></script>
+<script src="jeu.js"></script>
+</body>
+</html>

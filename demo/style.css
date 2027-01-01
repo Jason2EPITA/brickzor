@@ -1,0 +1,43 @@
+:root{--cyan:#33faeb;--rose:#ff2e8c;--or:#ffd940;--texte:#b8ccf2;
+--police:"Avenir Next Condensed","sans-serif-condensed","Roboto Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#08080f;color:#fff;font-family:var(--police);
+-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body{display:flex;justify-content:center}
+#scene{position:relative;height:100vh;height:100dvh;width:min(100vw,58vh);width:min(100vw,58dvh);background:linear-gradient(#0d0d1c,#170a26);overflow:hidden}
+#jeu{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:800 19px/1 var(--police);color:#fff;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+#btnPause{position:absolute;z-index:2;left:4px;top:calc(env(safe-area-inset-top) + 6px);width:52px;height:52px;display:flex;gap:6px;align-items:center;justify-content:center}
+#btnPause::before{content:"";position:absolute;inset:9px;border:1.5px solid #b8ccf28c;border-radius:9px;background:#ffffff0f}
+#btnPause i{width:3.5px;height:15px;border-radius:2px;background:var(--texte)}
+.ecran{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+padding:calc(env(safe-area-inset-top) + 20px) 22px calc(env(safe-area-inset-bottom) + 20px);text-align:center;overflow:auto;touch-action:pan-y}
+.voile{background:#05050bd9}
+h1{margin:0;font-size:min(21vw,86px);line-height:.95;font-weight:900;letter-spacing:-.01em;white-space:nowrap}
+.t1{text-shadow:0 0 22px #33faebb3}.t2{text-shadow:0 0 22px #ff408cc7}
+h2{margin:0;font-size:min(38px,9.4vw);font-weight:900}
+p{margin:0}
+#hibou{width:52px;height:38px;fill:#73ff80;filter:drop-shadow(0 0 6px #73ff80aa);animation:flotte 2.4s ease-in-out infinite}
+@keyframes flotte{50%{transform:translateY(-7px)}}
+.record{color:var(--texte);font-size:17px;font-weight:700}
+.neon{min-height:52px;width:min(230px,80%);border:3px solid var(--c);border-radius:15px;background:#ffffff0a;box-shadow:0 0 16px var(--c)}
+.neon:active{transform:scale(.96)}
+.cyan{--c:#33faeb}.or{--c:#ffd940}.gris{--c:#aab4e6}
+.gros{min-height:70px;font-size:30px;width:min(260px,86%)}
+#niveaux{display:flex;gap:12px}
+#niveaux button{width:76px;height:70px;border:2.5px solid var(--cyan);border-radius:14px;background:#ffffff0a;font-size:25px}
+#niveaux button small{display:block;margin-top:7px;font-size:13px;color:var(--or);letter-spacing:1px}
+#niveaux button:disabled{border-color:#ffffff38;color:#ffffff73;cursor:default}
+#niveaux button:disabled small{color:#ffffff73}
+.pastille{position:absolute;right:14px;top:calc(env(safe-area-inset-top) + 12px);min-height:44px;padding:0 16px;border:1.5px solid var(--cyan);border-radius:22px;font-size:15px}
+.aide{max-width:32ch;font:500 15px/1.45 system-ui,sans-serif;color:var(--texte)}
+.signature{color:#ffffff80;font-size:13px;line-height:1.7;font-weight:600}
+.deux{display:flex;gap:10px;width:min(230px,80%)}.deux .neon{flex:1;width:auto;font-size:14px}
+.etoiles{font-size:44px;letter-spacing:6px;color:var(--or)}
+.panneau{width:min(310px,92%);padding:22px 18px;border:2.5px solid var(--rose);border-radius:24px;background:#0d0d0ffa;box-shadow:0 0 22px #ff2e8c8c;display:grid;gap:12px}
+.panneau p{color:var(--texte);font-size:17px;white-space:pre-line}
+.panneau .total{color:#fff;font-size:21px;font-weight:800}.total b{color:var(--rose);font-size:27px;margin-left:8px}
+@media(max-height:620px){.ecran{gap:10px}#hibou{display:none}}
+@media(prefers-reduced-motion:reduce){#hibou{animation:none}}
