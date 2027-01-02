@@ -30,13 +30,16 @@ function boite(x, y, l, h, r) { c.beginPath(); if (c.roundRect) c.roundRect(x - 
 function ecrire(s, x, y, taille, k, al = "center", poids = 800) { c.font = `${poids} ${taille}px ${POLICE}`; c.fillStyle = k; c.textAlign = al; c.textBaseline = "middle"; c.fillText(s, x, y); }
 function ecrireCale(s, x, y, taille, k, poids) { c.font = `${poids || 800} ${taille}px ${POLICE}`; const m = c.measureText(s).width; ecrire(s, x, y, Math.min(taille, taille * (W - 24) / m), k, "center", poids); }
 
-function dessinerBrique(k) {
+// Deux passages : le corps, puis le signe, pour que la lumière des néons passe entre les deux.
+function dessinerBrique(k, signe) {
   const q = k.apparait > t ? 1 - (k.apparait - t) / .7 : k.ne ? Math.min(1, (t - k.ne) / .25) : 1;
   const x = k.x + (k.choc && t - k.choc < .09 ? Math.sin((t - k.choc) * 140) * 2 : 0), coin = Math.min(6, k.h / 2.4);
   let z = k.ne ? .1 + .9 * q : 1; if (k.super) z *= 1.03 + .03 * Math.sin(t * 6);
   c.globalAlpha = q; const l = k.l * z, h = k.h * z;
+  if (!signe) {
   if (k.type === "tresor" || k.super) { boite(x, k.y, l + 7, h + 7, coin + 3); c.fillStyle = k.c + (Math.sin(t * 5) > 0 ? "55" : "40"); c.fill(); }
   boite(x, k.y, l, h, coin); c.fillStyle = k.c; c.fill(); c.strokeStyle = k.bord; c.lineWidth = k.type === "metal" ? 1.5 : 1; c.stroke();
+  c.globalAlpha = 1; return; }
   if (k.type === "metal") {                      // un reflet et deux rivets : ça se voit qu'elle ne casse pas
     c.fillStyle = "#ffffff38"; c.fillRect(x - l / 2 + 4, k.y - h / 2 + 3, l - 8, 2.5); c.fillStyle = "#22262f";
     for (const s of [-1, 1]) { rond(x + s * (l / 2 - 5), k.y + 1, 1.8); c.fill(); }
@@ -131,6 +134,8 @@ function dessiner() {
   if (boss?.humeur === "colere") { c.fillStyle = `rgba(0,0,0,${.55 * Math.min(1, (t - boss.t0) / .4)})`; c.fillRect(BARRE, haut, W - 2 * BARRE, H - haut); }
 
   for (const k of briques) dessinerBrique(k);
+  Neon.trame();
+  for (const k of briques) dessinerBrique(k, true);
   if (snip) for (const k of [snip.cible, snip.or]) if (k) dessinerCible(k);
   for (const k of capsules) { const b = BONUS[k.type]; boite(k.x, k.y, 42, 20, 10); c.fillStyle = "#141414f2"; c.fill(); c.strokeStyle = b.c + "55"; c.lineWidth = 6; c.stroke(); c.strokeStyle = b.c; c.lineWidth = 2; c.stroke(); ecrire(b.b, k.x, k.y + 1, 15, b.c); }
   for (const s of tirs) {

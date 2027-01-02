@@ -1,7 +1,7 @@
 // Garde le jeu sur le téléphone pour qu'il marche sans internet.
 // À chaque nouvelle version publiée : augmenter le numéro.
-const CACHE = "brickzor-demo-2";
-const BASE = ["./", "style.css", "son.js", "niveaux.js", "moteur.js", "jeu.js", "editeur.js", "manifest.webmanifest",
+const CACHE = "brickzor-demo-3";
+const BASE = ["./", "style.css", "son.js", "niveaux.js", "moteur.js", "neon.js", "notes.json", "jeu.js", "editeur.js", "manifest.webmanifest",
   "img/icone-180.png", "img/icone-192.png", "img/icone-512.png", "img/icone-masque-512.png"];
 // Les autres musiques sont gardées à leur première écoute, ou toutes d'un coup une fois le jeu installé (voir jeu.js).
 const MUSIQUES = ["menu", "niveau1", "paper", "slime"].map(n => `musique/${n}.m4a`);

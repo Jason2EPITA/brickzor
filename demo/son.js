@@ -119,12 +119,20 @@ const BOUCLES = {
       const s = ctx.createBufferSource(); s.buffer = b; s.loop = true;
       s.loopStart = BOUCLES[nom][0] / 44100; s.loopEnd = Math.min(b.duration, BOUCLES[nom][1] / 44100);
       s.playbackRate.value = allure; busM.gain.value = nom === "bossrage" ? .62 : .5;
-      s.connect(busM); s.start(0, directe ? s.loopStart : 0); source = s;
+      s.connect(busM); s.start(0, directe ? s.loopStart : 0); source = s; place = directe ? s.loopStart : 0; vu = ctx.currentTime;
     } catch { if (piste === nom) piste = null; }
+  }
+  // Où en est la musique entendue, en secondes de son fichier (pour les briques néon). À appeler à chaque image.
+  let place = 0, vu = 0;
+  function position() {
+    if (!source || !ctx || ctx.state !== "running") return null;
+    const n = ctx.currentTime; place += (n - vu) * source.playbackRate.value; vu = n;
+    const a = source.loopStart, l = source.loopEnd - a; if (place >= source.loopEnd) place = a + (place - a) % l;
+    return { piste, t: Math.max(0, place - (ctx.outputLatency || ctx.baseLatency || 0)) };
   }
   function tempo(r) { allure = r; if (source) source.playbackRate.setTargetAtTime(r, ctx.currentTime, .5); }
   return {
-    etat, reveiller, jouer, musique, tempo, lire, ecrire, preparer(nom) { if (ctx && etat.musique) charger(nom).catch(() => {}); },
+    etat, reveiller, jouer, musique, tempo, position, lire, ecrire, preparer(nom) { if (ctx && etat.musique) charger(nom).catch(() => {}); },
     pistes: Object.keys(BOUCLES),
     dormir() { ctx?.suspend(); },
     basculer(q) {
