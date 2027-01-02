@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Brickzor : la démo</title>
-<meta name="description" content="Joue à Brickzor sur ton téléphone : trois niveaux gratuits, à installer sur l'écran d'accueil.">
+<title>Brickzor</title>
+<meta name="description" content="Joue à Brickzor sur ton téléphone : 16 niveaux, des boss, l'Arcade, le Sniper et un éditeur, à installer sur l'écran d'accueil.">
 <meta name="google" content="notranslate">
 <meta name="theme-color" content="#0d0d1c">
 <meta name="robots" content="noindex">
@@ -24,13 +24,43 @@
     <button id="btnMusique" class="pastille">♪ ON</button>
     <h1><span class="t1">BRICK</span><span class="t2">ZOR</span></h1>
     <svg id="hibou" viewBox="0 0 11 8" aria-hidden="true"></svg>
-    <p class="record">MEILLEUR SCORE <b id="record">0</b></p>
-    <button id="btnJouer" class="neon cyan gros">JOUER</button>
-    <div id="niveaux" role="group" aria-label="Choisir un niveau"></div>
+    <p class="record">MEILLEUR SCORE <b id="record">0</b> <b id="totalEtoiles"></b></p>
+    <button id="btnJouer" class="neon cyan gros">JOUER<small id="sousJouer"></small></button>
+    <div class="trois">
+      <button id="btnNiveaux" class="neon or"><i>🎮</i>NIVEAUX</button>
+      <button id="btnArcade" class="neon rose"><i>👾</i>ARCADE</button>
+      <button id="btnEditeur" class="neon gris"><i>✏️</i>ÉDITEUR</button>
+    </div>
     <button id="btnInstaller" class="neon or" hidden>INSTALLER LE JEU</button>
-    <p id="aide" class="aide" hidden></p>
-    <p class="signature">DÉMO · 3 NIVEAUX<br>MADE BY TEXKOOL</p>
+    <p class="signature">MADE BY TEXKOOL</p>
   </main>
+
+  <section id="niveaux" class="ecran liste" hidden>
+    <h2>NIVEAUX</h2>
+    <div id="grilleNiveaux" class="tuiles" role="group" aria-label="Choisir un niveau"></div>
+    <h3 id="persoTitre">MES NIVEAUX</h3>
+    <p id="persoVide" class="aide">Crée ton premier niveau, ou importe celui d'un ami.</p>
+    <div id="grillePerso" class="tuiles"></div>
+    <div class="deux"><button id="btnCreer" class="neon cyan">CRÉER</button><button id="btnImporter" class="neon or">IMPORTER</button></div>
+    <button class="neon gris retour">RETOUR</button>
+  </section>
+
+  <section id="arcade" class="ecran" hidden>
+    <h2>ARCADE</h2>
+    <button id="jouerArcade" class="neon rose gros">ARCADE</button>
+    <p class="aide">Des vagues sans fin, un boss toutes les 5 vagues.<br><b id="recArcade"></b></p>
+    <button id="jouerSniper" class="neon or gros">SNIPER</button>
+    <p class="aide">Touche la cible en un minimum de rebonds.<br><b id="recSniper"></b></p>
+    <button class="neon gris retour">RETOUR</button>
+  </section>
+
+  <section id="editeur" class="ecran" hidden>
+    <div class="barre"><button id="edRetour" aria-label="Retour">‹</button><button id="edTaille"></button><button id="edBoss"></button></div>
+    <div class="cadre"><canvas id="edGrille" aria-label="Grille : touche ou glisse pour poser des briques."></canvas></div>
+    <div id="edOptions" class="barre petite"></div>
+    <div id="edTypes" class="barre"></div>
+    <div class="barre"><button id="edVider">EFFACER</button><button id="edSauver" class="fort">SAUVER</button><button id="edTester" class="fort">TESTER</button></div>
+  </section>
 
   <section id="pause" class="ecran voile" hidden>
     <h2>PAUSE</h2>
@@ -45,14 +75,22 @@
     <div class="panneau">
       <h2 id="finTitre"></h2>
       <p id="finDetail"></p>
-      <p class="total">SCORE <b id="finScore">0</b></p>
+      <p class="total"><span id="finLibelle">SCORE</span> <b id="finScore">0</b></p>
     </div>
     <button id="btnSuite" class="neon cyan">NIVEAU SUIVANT</button>
     <button id="btnRejouer" class="neon or">REJOUER</button>
     <button id="btnFinAccueil" class="neon gris">ACCUEIL</button>
   </section>
+
+  <div id="dialogue" class="ecran voile" role="dialog" aria-modal="true" aria-labelledby="dTitre" hidden>
+    <div class="panneau"><h2 id="dTitre"></h2><p id="dMessage"></p><textarea id="dChamp" rows="1" autocapitalize="off" autocomplete="off" spellcheck="false" hidden></textarea><div id="dBoutons"></div></div>
+  </div>
+  <p id="bulle" role="status" hidden></p>
 </div>
 <script src="son.js"></script>
+<script src="niveaux.js"></script>
+<script src="moteur.js"></script>
 <script src="jeu.js"></script>
+<script src="editeur.js"></script>
 </body>
 </html>

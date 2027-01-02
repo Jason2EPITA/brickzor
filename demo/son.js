@@ -6,7 +6,8 @@ const Son = (() => {
   const ecrire = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
   const etat = { musique: lire("bz_musique") !== "0", effets: lire("bz_effets") !== "0" };
   // [début de la boucle, fin], en secondes
-  const BOUCLES = { menu: [712783, 4100032], niveau1: [2287213, 5611456], niveau2: [1179403, 3524544], niveau3: [2040593, 6766528] };
+const BOUCLES = {
+    menu: [712783, 4100032], sniper: [541183, 5926848], arcade: [982420, 3099584], boss: [987453, 3302336], bossrage: [1013413, 3177408], niveau1: [2287213, 5611456], niveau2: [1179403, 3524544], niveau3: [2040593, 6766528], niveau4: [1850073, 4192192], niveau5: [1671763, 7599040], niveau6: [1167193, 4870080], niveau7: [2275223, 5450688], niveau8: [1813553, 4849600], niveau9: [472763, 2662336], niveau10: [1644923, 3339200], niveau11: [636883, 2396096], niveau12: [1039153, 3010496], niveau13: [565933, 4151232], niveau14: [513683, 1589184], niveau15: [1133753, 3178432] };
   const note = m => 440 * 2 ** ((m - 69) / 12);
 
   function ton(f0, f1, dur, onde, vol, tenu) {
@@ -63,6 +64,19 @@ const Son = (() => {
     clic: [[[0, n(84), n(88), .035, "tri", .24]]],
     pause: [air([[81, .06], [76, .12]], "tri", .28)],
     reprise: [air([[76, .06], [81, .12]], "tri", .28)],
+    confirme: [air([[76, .07], [81, .07], [88, .28]], "pulse", .22)],
+    metal: [[[0, 1180, 1180, .24, "sin", .22], [0, 1782, 1782, .18, "sin", .12], [0, 3257, 3257, .12, "sin", .12], [0, 5000, 5000, .012, "bruit", .22]]],
+    tresor: [[...bulle(1, .8), [.05, n(88), n(88), .06, "pulse", .15], [.11, n(93), n(93), .22, "pulse", .17], [.11, n(105), n(105), .16, "sin", .07]]],
+    superBrique: [[...bulle(.55, 1.2), [0, 2400, 220, .55, "bruit", .44], [0, 300, 50, .45, "tri", .36], [.12, n(69), n(69), .4, "pulse", .1], [.18, n(76), n(76), .4, "pulse", .1], [.24, n(81), n(81), .45, "pulse", .12]]],
+    piece: [[[0, n(88), n(88), .06, "pulse", .18], [.06, n(93), n(93), .2, "pulse", .2], [.06, n(105), n(105), .16, "sin", .08]]],
+    alarme: [[0, .52, 1.04].flatMap(t => [[t, n(69), n(76), .26, "pulse", .2, 1], [t + .26, n(76), n(69), .26, "pulse", .2, 1], [t, n(57), n(57), .5, "carre", .1, 1]])],
+    bossTouche: [[[0, 300, 120, .16, "carre", .3], [0, 620, 560, .12, "pulse", .12], [0, 1800, 500, .08, "bruit", .26]]],
+    bossRage: [[[0, n(88), n(94), .1, "pulse", .22], [0, 3000, 3000, .03, "bruit", .2], [.45, 300, 6000, 1.45, "bruit", .2, 1], [.45, n(45), n(69), 1.45, "carre", .14, 1], [.45, n(57), n(93), 1.45, "pulse", .12, 1]]],
+    bossCri: [[[0, 2600, 240, .8, "bruit", .42], [0, 260, 55, .7, "carre", .22], [0, 390, 90, .75, "pulse", .18], [0, 180, 45, .55, "tri", .32]]],
+    bossMort: [[...[0, .28, .6].flatMap((t, i) => [[t, 2400, 240, .5 + .15 * i, "bruit", .34], [t, 260 - 40 * i, 50, .45, "tri", .34]]), ...[69, 72, 76, 81].map((m, i) => [1.05 + .09 * i, n(m), n(m), .45, "pulse", .16])]],
+    vague: [[[0, 300, 1200, .3, "bruit", .12, 1], [.02, n(69), n(69), .14, "pulse", .18], [.12, n(76), n(76), .14, "pulse", .18], [.22, n(81), n(81), .34, "pulse", .2]]],
+    cible: [74, 76, 79, 81, 84, 86, 88, 91, 93, 96].map(m => [[.05, n(m), n(m), .4, "sin", .17], [.05, n(m) * 2.76, n(m) * 2.76, .16, "sin", .06]]),
+    record: [[[0, n(79), n(79), .09, "pulse", .18], [.1, n(79), n(79), .09, "pulse", .18], [.2, n(79), n(79), .09, "pulse", .18], [.3, n(84), n(84), .22, "pulse", .2], [.5, n(81), n(81), .14, "pulse", .18], [.64, n(88), n(88), .6, "pulse", .2], [.64, n(84), n(84), .6, "tri", .18]]],
   };
 
   // Les navigateurs n'autorisent le son qu'après un toucher.
@@ -75,36 +89,43 @@ const Son = (() => {
       busE = ctx.createGain(); busE.gain.value = .9; busE.connect(lim);
       busM = ctx.createGain(); busM.gain.value = .5; busM.connect(lim);
       for (const k in BANQUE) sons[k] = BANQUE[k].map(melange);
+      for (const k of ["paper", "slime"]) charger(k).then(b => { sons[k] = [b]; }, () => {});   // les deux sons enregistrés
     }
     if (ctx.state !== "running" && !document.hidden) ctx.resume();
     if (demande && demande !== piste) musique(demande);
   }
   const dernier = {};
-  function jouer(nom, force) {
-    if (!ctx || (!etat.effets && !force)) return;
+  function jouer(nom, rang) {
+    if (!ctx || !etat.effets || !sons[nom]) return;
     if (ctx.currentTime - (dernier[nom] ?? -1) < .03) return;      // pas de mitraillette avec plusieurs balles
     dernier[nom] = ctx.currentTime;
     const v = sons[nom], s = ctx.createBufferSource();
-    s.buffer = v[Math.floor(Math.random() * v.length)]; s.connect(busE); s.start();
+    s.buffer = v[rang == null ? Math.floor(Math.random() * v.length) : Math.min(rang, v.length - 1)]; s.connect(busE); s.start();
   }
   function couper() { if (source) { try { source.stop(); } catch {} source = null; } piste = null; }
-  async function musique(nom) {
+  const charger = nom => pistes[nom] ??= fetch(`musique/${nom}.m4a`).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); })
+    .then(b => new Promise((ok, ko) => ctx.decodeAudioData(b, ok, ko))).catch(e => { delete pistes[nom]; throw e; });
+  let allure = 1;
+  // directe : sans l'introduction calme
+  async function musique(nom, directe) {
     demande = nom;
     if (!etat.musique) { couper(); return; }
     if (!ctx || piste === nom) return;
-    couper(); piste = nom;
+    couper(); piste = nom; allure = 1;
+    for (const k in pistes) if (k !== nom && !/^(menu|boss|bossrage|paper|slime)$/.test(k)) delete pistes[k];   // une musique décodée pèse lourd en mémoire
     try {
-      pistes[nom] ??= fetch(`musique/${nom}.m4a`).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); })
-        .then(b => new Promise((ok, ko) => ctx.decodeAudioData(b, ok, ko)));
-      const b = await pistes[nom];
+      const b = await charger(nom);
       if (piste !== nom || source) return;                         // on a changé d'écran entre-temps
       const s = ctx.createBufferSource(); s.buffer = b; s.loop = true;
       s.loopStart = BOUCLES[nom][0] / 44100; s.loopEnd = Math.min(b.duration, BOUCLES[nom][1] / 44100);
-      s.connect(busM); s.start(); source = s;
-    } catch { delete pistes[nom]; if (piste === nom) piste = null; }
+      s.playbackRate.value = allure; busM.gain.value = nom === "bossrage" ? .62 : .5;
+      s.connect(busM); s.start(0, directe ? s.loopStart : 0); source = s;
+    } catch { if (piste === nom) piste = null; }
   }
+  function tempo(r) { allure = r; if (source) source.playbackRate.setTargetAtTime(r, ctx.currentTime, .5); }
   return {
-    etat, reveiller, jouer, musique, lire, ecrire,
+    etat, reveiller, jouer, musique, tempo, lire, ecrire, preparer(nom) { if (ctx && etat.musique) charger(nom).catch(() => {}); },
+    pistes: Object.keys(BOUCLES),
     dormir() { ctx?.suspend(); },
     basculer(q) {
       etat[q] = !etat[q]; ecrire("bz_" + q, etat[q] ? "1" : "0");
